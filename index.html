@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сладкая полка — рецепты выпечки</title>
+  <meta name="description" content="Уютное место для проверенных рецептов тортов, кексов и печенья. Добавляйте свои рецепты и делитесь теплом.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="bg-blob blob-a"></span>
+    <span class="bg-blob blob-b"></span>
+    <span class="bg-blob blob-c"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Сладкая полка — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 28C14 20.268 20.268 14 28 14H36C43.732 14 50 20.268 50 28V30H14V28Z" fill="#F6D7D2"/>
+            <path d="M12 30H52V36C52 44.837 44.837 52 36 52H28C19.163 52 12 44.837 12 36V30Z" fill="#FBEAE6" stroke="#EBCFC8" stroke-width="1.5"/>
+            <path d="M12 36H52" stroke="#E7C9C1" stroke-width="1.5"/>
+            <path d="M22 30V24M32 30V22M42 30V24" stroke="#E8BFC0" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="22" cy="22" r="2.2" fill="#F2B8B5"/>
+            <circle cx="32" cy="19" r="2.2" fill="#F2B8B5"/>
+            <circle cx="42" cy="22" r="2.2" fill="#F2B8B5"/>
+            <path d="M9 52H55" stroke="#DDBBB4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Сладкая полка</span>
+      </a>
+      <button class="btn btn-primary header-cta" id="openFormBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">+</span>
+        <span>Добавить рецепт</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p class="hero-tag">Место, где выпечка получается</p>
+      <h1 class="hero-title">Рецепты, которые <span class="hero-accent">хочется печь</span></h1>
+      <p class="hero-lead">Собрали проверенные торты, кексы и печенье в одном уютном месте. Сохраняйте любимое и делитесь своими находками — пусть на кухне будет тепло.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroAddBtn" type="button">Поделиться рецептом</button>
+        <a class="btn btn-ghost" href="#recipes">Смотреть рецепты</a>
+      </div>
+      <div class="hero-stats" aria-label="Категории">
+        <div class="stat-pill"><span class="stat-emoji" aria-hidden="true">🍰</span><span>Торты</span></div>
+        <div class="stat-pill"><span class="stat-emoji" aria-hidden="true">🧁</span><span>Кексы</span></div>
+        <div class="stat-pill"><span class="stat-emoji" aria-hidden="true">🍪</span><span>Печенье</span></div>
+      </div>
+    </section>
+
+    <section class="recipes-section container" id="recipes" aria-labelledby="recipesTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-tag">Коллекция рецептов</p>
+          <h2 class="section-title" id="recipesTitle">Что испечём сегодня?</h2>
+        </div>
+        <p class="recipe-count" id="recipeCount">0 рецептов</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Категории рецептов">
+        <button class="filter-btn active" role="tab" aria-selected="true" data-category="all" type="button">
+          <span class="filter-icon" aria-hidden="true">♡</span> Все
+        </button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-category="Торты" type="button">
+          <span class="filter-icon" aria-hidden="true">🍰</span> Торты
+        </button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-category="Кексы" type="button">
+          <span class="filter-icon" aria-hidden="true">🧁</span> Кексы
+        </button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-category="Печенье" type="button">
+          <span class="filter-icon" aria-hidden="true">🍪</span> Печенье
+        </button>
+      </div>
+
+      <div class="config-notice" id="configNotice" role="status">
+        <div class="config-notice-icon" aria-hidden="true">☁️</div>
+        <div>
+          <p class="config-notice-title">Подключите Supabase, чтобы рецепты сохранялись</p>
+          <p class="config-notice-text">Сейчас показаны примеры рецептов. Чтобы добавить свой и видеть рецепты других, создайте файл <code>config.js</code> по образцу <code>config.example.js</code> и укажите ключи проекта Supabase. Подробности — в <code>README.md</code>.</p>
+        </div>
+      </div>
+
+      <div class="recipes-grid" id="recipesGrid" aria-live="polite">
+        <!-- Карточки рецептов рендерятся из JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Сладкая полка</span>
+        <p class="footer-tagline">Тёплые рецепты для сладких моментов</p>
+      </div>
+      <p class="footer-note">Сделано с любовью к домашней выпечке.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: просмотр рецепта -->
+  <div class="modal" id="recipeModal" aria-hidden="true">
+    <div class="modal-backdrop" id="recipeModalBackdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
+      <button class="modal-close" id="recipeModalClose" type="button" aria-label="Закрыть">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-body" id="recipeModalBody">
+        <!-- Контент рецепта рендерится из JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: добавление рецепта -->
+  <div class="modal" id="addModal" aria-hidden="true">
+    <div class="modal-backdrop" id="addModalBackdrop"></div>
+    <div class="modal-dialog modal-dialog-form" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <button class="modal-close" id="addModalClose" type="button" aria-label="Закрыть">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-body">
+        <p class="modal-tag">Новый рецепт</p>
+        <h2 class="modal-title" id="addModalTitle">Поделитесь своей выпечкой</h2>
+        <p class="modal-lead">Заполните детали — и ваш рецепт появится на общей полке.</p>
+
+        <form class="recipe-form" id="recipeForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="recipeTitle">Название рецепта <span class="req">*</span></label>
+            <input class="form-input" type="text" id="recipeTitle" name="title" placeholder="Например, Морковный торт" required maxlength="80">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="recipeCategory">Категория <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select class="form-input form-select" id="recipeCategory" name="category" required>
+                <option value="" disabled selected>Выберите категорию</option>
+                <option value="Торты">Торты</option>
+                <option value="Кексы">Кексы</option>
+                <option value="Печенье">Печенье</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="recipeIngredients">Ингредиенты <span class="req">*</span></label>
+            <textarea class="form-input form-textarea" id="recipeIngredients" name="ingredients" rows="5" placeholder="Каждый ингредиент с новой строки:&#10;Мука — 250 г&#10;Сахар — 150 г&#10;Яйца — 2 шт." required></textarea>
+            <p class="form-hint">Пишите каждый ингредиент с новой строки.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="recipeSteps">Шаги приготовления <span class="req">*</span></label>
+            <textarea class="form-input form-textarea" id="recipeSteps" name="steps" rows="6" placeholder="Опишите шаги по порядку:&#10;1. Разогрейте духовку до 180°C.&#10;2. Смешайте сухие ингредиенты...&#10;3. Выпекайте 25 минут." required></textarea>
+            <p class="form-hint">Каждый шаг — с новой строки.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="recipePhoto">Фото готовой выпечки <span class="req">*</span></label>
+            <div class="file-field">
+              <input class="file-input" type="file" id="recipePhoto" name="photo" accept="image/jpeg,image/png,image/webp,image/gif" required>
+              <label class="file-drop" for="recipePhoto" id="fileDrop">
+                <span class="file-drop-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5v1A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-1"/><path d="M12 4v11m0 0 4-4m-4 4-4-4"/></svg>
+                </span>
+                <span class="file-drop-text">
+                  <span class="file-drop-main">Нажмите, чтобы выбрать фото</span>
+                  <span class="file-drop-sub">JPG, PNG или WebP, до 5 МБ</span>
+                </span>
+              </label>
+              <div class="file-preview" id="filePreview" hidden>
+                <img class="file-preview-img" id="filePreviewImg" src="" alt="Предпросмотр фото">
+                <div class="file-preview-meta">
+                  <span class="file-preview-name" id="filePreviewName"></span>
+                  <button type="button" class="file-remove" id="fileRemove">Убрать</button>
+                </div>
+              </div>
+            </div>
+            <p class="form-hint">Максимальный размер — 5 МБ. Фото делает карточку аппетитнее.</p>
+          </div>
+
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="addModalCancel">Отмена</button>
+            <button type="submit" class="btn btn-primary" id="submitRecipeBtn">
+              <span class="btn-label">Сохранить рецепт</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
