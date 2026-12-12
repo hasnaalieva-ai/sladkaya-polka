@@ -170,3 +170,15 @@ printf "window.APP_CONFIG = { SUPABASE_URL: '%s', SUPABASE_ANON_KEY: '%s' };\n" 
 - **Ошибка доступа при сохранении**: не выполнен `supabase-setup.sql` или политика/ bucket не созданы
 - **Фото не загружается**: файл больше 5 МБ или неверный формат
 - **После деплоя на Vercel нет данных**: не заданы переменные окружения или не выполнена команда генерации `config.js` на этапе билда
+```mermaid
+erDiagram
+    RECIPES {
+        bigint id PK "уникальный номер рецепта"
+        text title "название"
+        text category "Торты, Кексы или Печенье"
+        text ingredients "ингредиенты, каждый с новой строки"
+        text steps "шаги приготовления"
+        text image_url "ссылка на фото в хранилище recipe-images"
+        timestamptz created_at "дата добавления"
+    }
+```
